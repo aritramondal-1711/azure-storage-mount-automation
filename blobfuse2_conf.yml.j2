@@ -1,0 +1,17 @@
+logging: 
+    type: syslog
+
+components:
+    - libfuse
+    - file_cache
+    - azstorage
+
+azstorage:
+    account-name: {{ StorageAccount }}
+    container: {{ Container }}
+    account-key: {{ key }}
+
+file_cache:
+    path: {{ CacheDirectory }}
+    timeout-sec: 120
+    allow-non-empty-temp: true

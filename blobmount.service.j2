@@ -1,0 +1,13 @@
+[Unit]
+Description=blobmount
+After=network-online.target
+
+[Service]
+type=simple
+ExecStart=/usr/bin/blobfuse2 mount {{ MountDirectory }} --config-file=/etc/blobfuse2_conf.yml --foreground=true
+ExecStop=/usr/bin/blobfuse2 unmount {{ MountDirectory }}
+Restart=Always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
